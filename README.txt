@@ -3,8 +3,7 @@ TriSonica anemometer CSV logger
 
 Start recording on this laptop:
 
-    cd "/home/nabin/Downloads/Wind DATA collection"
-    python3 collect_trisonic.py
+   python3 collect_trisonic.py
 
 Press Ctrl+C to stop, finish saving, and restore the sensor's original output
 selection. Each run creates a NEW CSV and matching .metadata.json in the data
@@ -22,18 +21,13 @@ See connected serial ports:
 
     python3 collect_trisonic.py --list-ports
 
-The connected instrument was identified on 9 December 2026 as an LI-COR LI-550
-TriSonica Mini Weather Station EIA232, serial F01321, firmware 3.1.2. It streams
+The connected instrument was an LI-COR LI-550 TriSonica Mini Weather Station EIA232, serial F01321, firmware 3.1.2. It streams
 at 5 Hz using 115200 baud, 8 data bits, no parity, one stop bit, no flow control.
 USB adapter: FTDI USB-RS232 Cable, serial AV0L2LFN, currently /dev/ttyUSB0.
 Python 3 and pyserial are already installed on this laptop.
 
 What is recorded
 ----------------
-
-The logger asks the instrument for its actual available fields and units. By
-default it enables and tags every available output field for this recording.
-On this instrument the 27 environmental and orientation fields are:
 
   - 3D and horizontal (2D) wind speeds; horizontal and vertical wind directions
   - U, V and W wind components
@@ -48,11 +42,6 @@ rain gauge count and checksum. The additional U1, U2, V1, V2, W1, W2 and CT
 diagnostic outputs have separate diagnostic_* columns.
 Their units are not supplied by the device table and are left unspecified.
 The status string itself is preserved, including its flags and codes.
-
-An actual 10-second recording is saved as data/trisonic_sample.csv. It contains
-49 complete samples with all 37 values, plus preserved startup/partial records.
-Timed stopping and Ctrl+C were both checked against this connected instrument,
-including return to its original 11-field stream. Recording is not left running.
 
 Additional fields exposed by another compatible firmware's display table are
 included automatically. The user-configured sensor ID is included if set.
