@@ -1,0 +1,31 @@
+{
+  "logger_version": "1.0",
+  "started_at_utc": "2026-12-09T00:12:14.793813+00:00",
+  "csv_file": "/home/nabin/Downloads/Wind DATA collection/data/first_recording.csv",
+  "port": "/dev/serial/by-id/usb-FTDI_USB-RS232_Cable_AV0L2LFN-if00-port0",
+  "baud": 115200,
+  "serial_format": "8N1, no flow control",
+  "local_timezone": "Australia/Sydney",
+  "requested_duration_seconds": 10.0,
+  "all_fields_requested": true,
+  "timestamp_meaning": "Laptop receive time; not sensor measurement time.",
+  "command_transcript": [
+    {
+      "time_utc": "2026-12-09T00:12:14.840400+00:00",
+      "command": "<enter command mode>",
+      "response": "S  00.02 D  245 U  00.01 V  00.00 W  00.02 T  26.67 H  42.58 P  1004.57 PI -037.7 RO  052.2 MD  194\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:12:18.887224+00:00",
+      "command": "version",
+      "response": "version\r\n\r\nLI-COR\r\nLI-550 TriSonica Mini Weather Station EIA232 - Ultrasonic Anemometer\r\nSerial Number: F01321\r\nVersion: 3.1.2\r\nHumidity Sensor - Present\r\nPressure Sensor - Present\r\nAccelerometer   - Present\r\nCompass         - Present\r\n\r\n> [CTRL+J]"
+    }
+  ],
+  "status": "error",
+  "error": "Sensor did not return a command prompt for 'version'.",
+  "ended_at_utc": "2026-12-09T00:12:18.890029+00:00",
+  "records": 0,
+  "complete_measurements": 0,
+  "records_with_sensor_errors": 0,
+  "exit_code": 1
+}

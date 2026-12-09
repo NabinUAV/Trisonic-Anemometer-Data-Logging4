@@ -1,0 +1,8 @@
+{
+  "live_sample": "data/trisonic_sample.csv",
+  "complete_measurements": 49,
+  "values_per_complete_measurement": 37,
+  "timed_stop_and_ctrl_c_verified": true,
+  "all_original_output_tags_verified": true,
+  "recording_running": false
+}

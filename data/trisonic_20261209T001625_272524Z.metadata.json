@@ -1,0 +1,988 @@
+{
+  "logger_version": "1.0",
+  "started_at_utc": "2026-12-09T00:16:25.272665+00:00",
+  "csv_file": "/home/nabin/Downloads/Wind DATA collection/data/trisonic_20261209T001625_272524Z.csv",
+  "port": "/dev/serial/by-id/usb-FTDI_USB-RS232_Cable_AV0L2LFN-if00-port0",
+  "baud": 115200,
+  "serial_format": "8N1, no flow control",
+  "local_timezone": "Australia/Sydney",
+  "requested_duration_seconds": null,
+  "all_fields_requested": true,
+  "timestamp_meaning": "Laptop receive time; not sensor measurement time.",
+  "command_transcript": [
+    {
+      "time_utc": "2026-12-09T00:16:25.713044+00:00",
+      "command": "<enter command mode>",
+      "response": "S  00.05 D  075 U -00.04 V -00.01 W  00.03 T  26.89 H  41.20 P  1004.57 PI -037.7 RO  052.2 MD  194\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:16:25.746019+00:00",
+      "command": "version",
+      "response": "version\r\n\r\nLI-COR\r\nLI-550 TriSonica Mini Weather Station EIA232 - Ultrasonic Anemometer\r\nSerial Number: F01321\r\nVersion: 3.1.2\r\nHumidity Sensor - Present\r\nPressure Sensor - Present\r\nAccelerometer   - Present\r\nCompass         - Present\r\n\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:16:25.967018+00:00",
+      "command": "help",
+      "response": "help\r\n\r\nHelp Menu\r\n  Parameters enclosed with brackets [] are optional.\r\n  Parameters enclosed with angle brackets <> are user entered values.\r\n  Do not include the [] or <> in the command.\r\n\r\n    help                            - This menu. help <cmd> for cmd details\r\n    exit                            - Exit console mode\r\n    baudrate [<baud> [now]]         - Show or set the current baud rate \r\n    calibrate <temp> [<rh>] [<p>]   - Start a calibration cycle\r\n    compasscalibrate YES            - Calibrate the Compass by waving and rotating the unit in all directions.\r\n    decimals [<param>]              - Set the number of decimals places of a Display Parameter or a Group of Parameters\r\n    declination [<value>]           - Set/Read the true heading declination offset\r\n    declination [<value>]           - Set/Read the true heading declination offset\r\n    declination [<value>]           - Set/Read the true heading declination offset\r\n    diagnostic [details|clear]      - Reports TriSonica self diagnostic information\r\n    display                         - Show the current Display Mode settings\r\n    expert enable|disable           - Enable or Disable Expert Menu Command Items\r\n    hide [<param>]                  - Hide a Display Parameter or a Group of Parameters\r\n    levelcalibrate YES              - Calibrate the Level while on a known level surface.\r\n    nvwrite                         - Writes parameter data to non-volatile memory\r\n    outputrate [<value>]            - Set or Show the data output rate of the sampled data\r\n    parity [odd|even|none [now]]    - Show or set the current parity setting \r\n    programupdate [YES]             - Starts a ymodem session to download new firmware.\r\n    show [<param>]                  - Show a Display Parameter or a Group of Parameters\r\n    systemreset                     - Software Reset.\r\n    tag [<param>]                   - Display the ID Tag of a Display Parameter or a Group of Parameters\r\n    trisonicaid [<id>|clear]        - Set or Show TriSonica User Defined ID\r\n    units [<param> [units]]         - Sets or Displays the units value for all adjustable parameters\r\n    untag [<param>]                 - Remove the ID Tag of a Display Parameter or a Group of Parameters\r\n    version                         - Displays software version\r\n    wd540 [<value>]                 - Set or Show the Wind Direction 540 Degree Mode\r\n\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:16:25.982719+00:00",
+      "command": "expert enable",
+      "response": "expert enable\r\nExpert Command Mode Enabled\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:16:26.273898+00:00",
+      "command": "display",
+      "response": "display\r\nDisplay Value List:\r\n\r\n-----------------------------------------------------------------------------------------\r\n|     Name |            Description |  Tagged |      Tag | Decimals | Enabled |  Units  |\r\n-----------------------------------------------------------------------------------------\r\n|    IDTag |                 ID Tag |   Yes   |          |          |         |         |\r\n|        S |          Wind Speed 3D |   Yes   |        S |     2    |   Yes   | m/s     |\r\n|      S2D |          Wind Speed 2D |   Yes   |       S2 |     2    |         | m/s     |\r\n|        D |   Horiz Wind Direction |   Yes   |        D |     0    |   Yes   | Degrees |\r\n|       DV |    Vert Wind Direction |   Yes   |       DV |     0    |         | Degrees |\r\n|        U |               U Vector |   Yes   |        U |     2    |   Yes   | m/s     |\r\n|        V |               V Vector |   Yes   |        V |     2    |   Yes   | m/s     |\r\n|        W |               W Vector |   Yes   |        W |     2    |   Yes   | m/s     |\r\n|        T |            Temperature |   Yes   |        T |     2    |   Yes   | C       |\r\n|       Cs |         Speed of Sound |   Yes   |        C |     2    |         | m/s     |\r\n|   RHTemp |         RH Temp Sensor |   Yes   |     RHST |     2    |         | C       |\r\n|       RH |     RH Humidity Sensor |   Yes   |     RHSH |     2    |         | %       |\r\n|        H |               Humidity |   Yes   |        H |     2    |   Yes   | %       |\r\n|       DP |               DewPoint |   Yes   |       DP |     2    |         | C       |\r\n|    PTemp |   Pressure Temp Sensor |   Yes   |      PST |     2    |         | C       |\r\n|        P |        Pressure Sensor |   Yes   |        P |          |   Yes   | hPa     |\r\n|  Density |            Air Density |   Yes   |       AD |          |         | kg/m^3  |\r\n|   LevelX |                Level X |   Yes   |       AX |          |         |         |\r\n|   LevelY |                Level Y |   Yes   |       AY |          |         |         |\r\n|   LevelZ |                Level Z |   Yes   |       AZ |          |         |         |\r\n|    Pitch |                  Pitch |   Yes   |       PI |     1    |   Yes   | Degrees |\r\n|     Roll |                   Roll |   Yes   |       RO |     1    |   Yes   | Degrees |\r\n|    CTemp |           Compass Temp |   Yes   |       MT |     1    |         | C       |\r\n|     MagX |              Compass X |   Yes   |       MX |          |         |         |\r\n|     MagY |              Compass Y |   Yes   |       MY |          |         |         |\r\n|     MagZ |              Compass Z |   Yes   |       MZ |          |         |         |\r\n|  Heading |        Compass Heading |   Yes   |       MD |     0    |   Yes   | Degrees |\r\n| TrueHead |           True Heading |   Yes   |       TD |     0    |         | Degrees |\r\n|   Status |                 Status |   Yes   |       St |          |         |         |\r\n|       RG |       Rain Gauge Count |   Yes   |       RG |          |         |         |\r\n|     CSum |               Checksum |   Yes   |       CS |          |         |         |\r\n-----------------------------------------------------------------------------------------\r\n\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:16:26.289470+00:00",
+      "command": "outputrate",
+      "response": "outputrate\r\nOutput Rate is 5.0Hz\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:16:26.305573+00:00",
+      "command": "trisonicaid",
+      "response": "trisonicaid\r\nTriSonica User ID is \r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:16:26.328610+00:00",
+      "command": "diagnostic",
+      "response": "diagnostic\r\nTriSonica Mini Self Diagnostic\r\n\r\n\r\nNo Problems Found\r\n\r\nDiagnostic Complete\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:16:26.344537+00:00",
+      "command": "show all",
+      "response": "show all\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:16:26.636375+00:00",
+      "command": "display",
+      "response": "display\r\nDisplay Value List:\r\n\r\n-----------------------------------------------------------------------------------------\r\n|     Name |            Description |  Tagged |      Tag | Decimals | Enabled |  Units  |\r\n-----------------------------------------------------------------------------------------\r\n|    IDTag |                 ID Tag |   Yes   |          |          |   Yes   |         |\r\n|        S |          Wind Speed 3D |   Yes   |        S |     2    |   Yes   | m/s     |\r\n|      S2D |          Wind Speed 2D |   Yes   |       S2 |     2    |   Yes   | m/s     |\r\n|        D |   Horiz Wind Direction |   Yes   |        D |     0    |   Yes   | Degrees |\r\n|       DV |    Vert Wind Direction |   Yes   |       DV |     0    |   Yes   | Degrees |\r\n|        U |               U Vector |   Yes   |        U |     2    |   Yes   | m/s     |\r\n|        V |               V Vector |   Yes   |        V |     2    |   Yes   | m/s     |\r\n|        W |               W Vector |   Yes   |        W |     2    |   Yes   | m/s     |\r\n|        T |            Temperature |   Yes   |        T |     2    |   Yes   | C       |\r\n|       Cs |         Speed of Sound |   Yes   |        C |     2    |   Yes   | m/s     |\r\n|   RHTemp |         RH Temp Sensor |   Yes   |     RHST |     2    |   Yes   | C       |\r\n|       RH |     RH Humidity Sensor |   Yes   |     RHSH |     2    |   Yes   | %       |\r\n|        H |               Humidity |   Yes   |        H |     2    |   Yes   | %       |\r\n|       DP |               DewPoint |   Yes   |       DP |     2    |   Yes   | C       |\r\n|    PTemp |   Pressure Temp Sensor |   Yes   |      PST |     2    |   Yes   | C       |\r\n|        P |        Pressure Sensor |   Yes   |        P |          |   Yes   | hPa     |\r\n|  Density |            Air Density |   Yes   |       AD |          |   Yes   | kg/m^3  |\r\n|   LevelX |                Level X |   Yes   |       AX |          |   Yes   |         |\r\n|   LevelY |                Level Y |   Yes   |       AY |          |   Yes   |         |\r\n|   LevelZ |                Level Z |   Yes   |       AZ |          |   Yes   |         |\r\n|    Pitch |                  Pitch |   Yes   |       PI |     1    |   Yes   | Degrees |\r\n|     Roll |                   Roll |   Yes   |       RO |     1    |   Yes   | Degrees |\r\n|    CTemp |           Compass Temp |   Yes   |       MT |     1    |   Yes   | C       |\r\n|     MagX |              Compass X |   Yes   |       MX |          |   Yes   |         |\r\n|     MagY |              Compass Y |   Yes   |       MY |          |   Yes   |         |\r\n|     MagZ |              Compass Z |   Yes   |       MZ |          |   Yes   |         |\r\n|  Heading |        Compass Heading |   Yes   |       MD |     0    |   Yes   | Degrees |\r\n| TrueHead |           True Heading |   Yes   |       TD |     0    |   Yes   | Degrees |\r\n|   Status |                 Status |   Yes   |       St |          |   Yes   |         |\r\n|       RG |       Rain Gauge Count |   Yes   |       RG |          |   Yes   |         |\r\n|     CSum |               Checksum |   Yes   |       CS |          |   Yes   |         |\r\n-----------------------------------------------------------------------------------------\r\n\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.306848+00:00",
+      "command": "<enter command mode>",
+      "response": " S  00.03 S2  00.00 D  085 DV  081 U -00.00 V -00.00 W  00.03 T  26.78 C  348.48 RHST  31.60 RHSH  00.40 H  40.30 DP  16.48 PST  32.06 P  1004.61 AD  1.1581372 AX -12943 AY  10025 AZ   -742 PI -037.7 RO  052.2 MT  33.6 MX   -777 MY    575 MZ   -363 MD  193 TD  193 St X 000 U1  00.01 U2 -00.01 V1 -00.00 V2  00.02 W1  00.03 W2  00.02 RG      0 CT -02.00 CS FD\r\n  S  00.02 S2  00.00 D  253 DV  081 U  00.00 V  00.00 W  00.02 T  26.79 C  348.49 RHST  31.60 RHSH  00.40 H  40.24 DP  16.46 PST  32.06 P  1004.60 AD  1.1580966 AX -12956 AY  10030 AZ   -716 PI -037.7 RO  052.2 MT  33.7 MX   -784 MY    534 MZ   -343 MD  193 TD  193 St X 000 U1  00.01 U2 -00.01 V1 -00.01 V2  00.01 W1  00.03 W2  00.02 RG      0 CT -02.00 CS 19\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.599026+00:00",
+      "command": "display",
+      "response": "display\r\nDisplay Value List:\r\n\r\n-----------------------------------------------------------------------------------------\r\n|     Name |            Description |  Tagged |      Tag | Decimals | Enabled |  Units  |\r\n-----------------------------------------------------------------------------------------\r\n|    IDTag |                 ID Tag |   Yes   |          |          |   Yes   |         |\r\n|        S |          Wind Speed 3D |   Yes   |        S |     2    |   Yes   | m/s     |\r\n|      S2D |          Wind Speed 2D |   Yes   |       S2 |     2    |   Yes   | m/s     |\r\n|        D |   Horiz Wind Direction |   Yes   |        D |     0    |   Yes   | Degrees |\r\n|       DV |    Vert Wind Direction |   Yes   |       DV |     0    |   Yes   | Degrees |\r\n|        U |               U Vector |   Yes   |        U |     2    |   Yes   | m/s     |\r\n|        V |               V Vector |   Yes   |        V |     2    |   Yes   | m/s     |\r\n|        W |               W Vector |   Yes   |        W |     2    |   Yes   | m/s     |\r\n|        T |            Temperature |   Yes   |        T |     2    |   Yes   | C       |\r\n|       Cs |         Speed of Sound |   Yes   |        C |     2    |   Yes   | m/s     |\r\n|   RHTemp |         RH Temp Sensor |   Yes   |     RHST |     2    |   Yes   | C       |\r\n|       RH |     RH Humidity Sensor |   Yes   |     RHSH |     2    |   Yes   | %       |\r\n|        H |               Humidity |   Yes   |        H |     2    |   Yes   | %       |\r\n|       DP |               DewPoint |   Yes   |       DP |     2    |   Yes   | C       |\r\n|    PTemp |   Pressure Temp Sensor |   Yes   |      PST |     2    |   Yes   | C       |\r\n|        P |        Pressure Sensor |   Yes   |        P |          |   Yes   | hPa     |\r\n|  Density |            Air Density |   Yes   |       AD |          |   Yes   | kg/m^3  |\r\n|   LevelX |                Level X |   Yes   |       AX |          |   Yes   |         |\r\n|   LevelY |                Level Y |   Yes   |       AY |          |   Yes   |         |\r\n|   LevelZ |                Level Z |   Yes   |       AZ |          |   Yes   |         |\r\n|    Pitch |                  Pitch |   Yes   |       PI |     1    |   Yes   | Degrees |\r\n|     Roll |                   Roll |   Yes   |       RO |     1    |   Yes   | Degrees |\r\n|    CTemp |           Compass Temp |   Yes   |       MT |     1    |   Yes   | C       |\r\n|     MagX |              Compass X |   Yes   |       MX |          |   Yes   |         |\r\n|     MagY |              Compass Y |   Yes   |       MY |          |   Yes   |         |\r\n|     MagZ |              Compass Z |   Yes   |       MZ |          |   Yes   |         |\r\n|  Heading |        Compass Heading |   Yes   |       MD |     0    |   Yes   | Degrees |\r\n| TrueHead |           True Heading |   Yes   |       TD |     0    |   Yes   | Degrees |\r\n|   Status |                 Status |   Yes   |       St |          |   Yes   |         |\r\n|       RG |       Rain Gauge Count |   Yes   |       RG |          |   Yes   |         |\r\n|     CSum |               Checksum |   Yes   |       CS |          |   Yes   |         |\r\n-----------------------------------------------------------------------------------------\r\n\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.614451+00:00",
+      "command": "hide IDTag",
+      "response": "hide IDTag\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.630557+00:00",
+      "command": "hide S2D",
+      "response": "hide S2D\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.646384+00:00",
+      "command": "hide DV",
+      "response": "hide DV\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.662329+00:00",
+      "command": "hide Cs",
+      "response": "hide Cs\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.678312+00:00",
+      "command": "hide RHTemp",
+      "response": "hide RHTemp\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.694311+00:00",
+      "command": "hide RH",
+      "response": "hide RH\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.710329+00:00",
+      "command": "hide DP",
+      "response": "hide DP\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.726284+00:00",
+      "command": "hide PTemp",
+      "response": "hide PTemp\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.742229+00:00",
+      "command": "hide Density",
+      "response": "hide Density\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.758267+00:00",
+      "command": "hide LevelX",
+      "response": "hide LevelX\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.774138+00:00",
+      "command": "hide LevelY",
+      "response": "hide LevelY\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.790145+00:00",
+      "command": "hide LevelZ",
+      "response": "hide LevelZ\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.806092+00:00",
+      "command": "hide CTemp",
+      "response": "hide CTemp\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.822133+00:00",
+      "command": "hide MagX",
+      "response": "hide MagX\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.838112+00:00",
+      "command": "hide MagY",
+      "response": "hide MagY\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.854390+00:00",
+      "command": "hide MagZ",
+      "response": "hide MagZ\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.870363+00:00",
+      "command": "hide TrueHead",
+      "response": "hide TrueHead\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.886602+00:00",
+      "command": "hide Status",
+      "response": "hide Status\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.902373+00:00",
+      "command": "hide RG",
+      "response": "hide RG\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.918327+00:00",
+      "command": "hide CSum",
+      "response": "hide CSum\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.934400+00:00",
+      "command": "hide U1",
+      "response": "hide U1\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.950360+00:00",
+      "command": "hide U2",
+      "response": "hide U2\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.966541+00:00",
+      "command": "hide V1",
+      "response": "hide V1\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.982378+00:00",
+      "command": "hide V2",
+      "response": "hide V2\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:42.998323+00:00",
+      "command": "hide W1",
+      "response": "hide W1\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:43.014445+00:00",
+      "command": "hide W2",
+      "response": "hide W2\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:43.030349+00:00",
+      "command": "hide CT",
+      "response": "hide CT\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:43.322720+00:00",
+      "command": "display",
+      "response": "display\r\nDisplay Value List:\r\n\r\n-----------------------------------------------------------------------------------------\r\n|     Name |            Description |  Tagged |      Tag | Decimals | Enabled |  Units  |\r\n-----------------------------------------------------------------------------------------\r\n|    IDTag |                 ID Tag |   Yes   |          |          |         |         |\r\n|        S |          Wind Speed 3D |   Yes   |        S |     2    |   Yes   | m/s     |\r\n|      S2D |          Wind Speed 2D |   Yes   |       S2 |     2    |         | m/s     |\r\n|        D |   Horiz Wind Direction |   Yes   |        D |     0    |   Yes   | Degrees |\r\n|       DV |    Vert Wind Direction |   Yes   |       DV |     0    |         | Degrees |\r\n|        U |               U Vector |   Yes   |        U |     2    |   Yes   | m/s     |\r\n|        V |               V Vector |   Yes   |        V |     2    |   Yes   | m/s     |\r\n|        W |               W Vector |   Yes   |        W |     2    |   Yes   | m/s     |\r\n|        T |            Temperature |   Yes   |        T |     2    |   Yes   | C       |\r\n|       Cs |         Speed of Sound |   Yes   |        C |     2    |         | m/s     |\r\n|   RHTemp |         RH Temp Sensor |   Yes   |     RHST |     2    |         | C       |\r\n|       RH |     RH Humidity Sensor |   Yes   |     RHSH |     2    |         | %       |\r\n|        H |               Humidity |   Yes   |        H |     2    |   Yes   | %       |\r\n|       DP |               DewPoint |   Yes   |       DP |     2    |         | C       |\r\n|    PTemp |   Pressure Temp Sensor |   Yes   |      PST |     2    |         | C       |\r\n|        P |        Pressure Sensor |   Yes   |        P |          |   Yes   | hPa     |\r\n|  Density |            Air Density |   Yes   |       AD |          |         | kg/m^3  |\r\n|   LevelX |                Level X |   Yes   |       AX |          |         |         |\r\n|   LevelY |                Level Y |   Yes   |       AY |          |         |         |\r\n|   LevelZ |                Level Z |   Yes   |       AZ |          |         |         |\r\n|    Pitch |                  Pitch |   Yes   |       PI |     1    |   Yes   | Degrees |\r\n|     Roll |                   Roll |   Yes   |       RO |     1    |   Yes   | Degrees |\r\n|    CTemp |           Compass Temp |   Yes   |       MT |     1    |         | C       |\r\n|     MagX |              Compass X |   Yes   |       MX |          |         |         |\r\n|     MagY |              Compass Y |   Yes   |       MY |          |         |         |\r\n|     MagZ |              Compass Z |   Yes   |       MZ |          |         |         |\r\n|  Heading |        Compass Heading |   Yes   |       MD |     0    |   Yes   | Degrees |\r\n| TrueHead |           True Heading |   Yes   |       TD |     0    |         | Degrees |\r\n|   Status |                 Status |   Yes   |       St |          |         |         |\r\n|       RG |       Rain Gauge Count |   Yes   |       RG |          |         |         |\r\n|     CSum |               Checksum |   Yes   |       CS |          |         |         |\r\n-----------------------------------------------------------------------------------------\r\n\r\n> "
+    },
+    {
+      "time_utc": "2026-12-09T00:20:43.338144+00:00",
+      "command": "expert disable",
+      "response": "expert disable\r\nUser Command Mode Enabled\r\n> "
+    }
+  ],
+  "status": "stopped",
+  "initial_stream_hex": "53202030302e3033204420203335342055202030302e30302056202d30302e30302057202030302e30332054202032362e39302048202034312e323220502020313030342e3537205049202d3033372e3720524f20203035322e32204d4420203139330d0a53202030302e3035204420203038392055202d30302e30332056202d30302e30302057202030302e30342054202032362e39302048202034312e313920502020313030342e3537205049202d3033372e3720524f20203035322e32204d4420203139350d0a",
+  "initial_sample": "S  00.05 D  089 U -00.03 V -00.00 W  00.04 T  26.90 H  41.19 P  1004.57 PI -037.7 RO  052.2 MD  195\r",
+  "original_extra_output_flags": {
+    "U1": false,
+    "U2": false,
+    "V1": false,
+    "V2": false,
+    "W1": false,
+    "W2": false,
+    "CT": false
+  },
+  "device_version": "version\r\n\r\nLI-COR\r\nLI-550 TriSonica Mini Weather Station EIA232 - Ultrasonic Anemometer\r\nSerial Number: F01321\r\nVersion: 3.1.2\r\nHumidity Sensor - Present\r\nPressure Sensor - Present\r\nAccelerometer   - Present\r\nCompass         - Present\r\n\r\n> ",
+  "expert_mode_originally_enabled": false,
+  "original_fields": [
+    {
+      "name": "IDTag",
+      "description": "ID Tag",
+      "tagged": true,
+      "tag": "",
+      "decimals": "",
+      "enabled": false,
+      "unit": "",
+      "column": "sensor_id"
+    },
+    {
+      "name": "S",
+      "description": "Wind Speed 3D",
+      "tagged": true,
+      "tag": "S",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "m/s",
+      "column": "wind_speed_3d_m_s"
+    },
+    {
+      "name": "S2D",
+      "description": "Wind Speed 2D",
+      "tagged": true,
+      "tag": "S2",
+      "decimals": "2",
+      "enabled": false,
+      "unit": "m/s",
+      "column": "wind_speed_2d_m_s"
+    },
+    {
+      "name": "D",
+      "description": "Horiz Wind Direction",
+      "tagged": true,
+      "tag": "D",
+      "decimals": "0",
+      "enabled": true,
+      "unit": "Degrees",
+      "column": "wind_direction_horizontal_deg"
+    },
+    {
+      "name": "DV",
+      "description": "Vert Wind Direction",
+      "tagged": true,
+      "tag": "DV",
+      "decimals": "0",
+      "enabled": false,
+      "unit": "Degrees",
+      "column": "wind_direction_vertical_deg"
+    },
+    {
+      "name": "U",
+      "description": "U Vector",
+      "tagged": true,
+      "tag": "U",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "m/s",
+      "column": "wind_u_m_s"
+    },
+    {
+      "name": "V",
+      "description": "V Vector",
+      "tagged": true,
+      "tag": "V",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "m/s",
+      "column": "wind_v_m_s"
+    },
+    {
+      "name": "W",
+      "description": "W Vector",
+      "tagged": true,
+      "tag": "W",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "m/s",
+      "column": "wind_w_m_s"
+    },
+    {
+      "name": "T",
+      "description": "Temperature",
+      "tagged": true,
+      "tag": "T",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "C",
+      "column": "sonic_temperature_degC"
+    },
+    {
+      "name": "Cs",
+      "description": "Speed of Sound",
+      "tagged": true,
+      "tag": "C",
+      "decimals": "2",
+      "enabled": false,
+      "unit": "m/s",
+      "column": "speed_of_sound_m_s"
+    },
+    {
+      "name": "RHTemp",
+      "description": "RH Temp Sensor",
+      "tagged": true,
+      "tag": "RHST",
+      "decimals": "2",
+      "enabled": false,
+      "unit": "C",
+      "column": "humidity_sensor_temperature_degC"
+    },
+    {
+      "name": "RH",
+      "description": "RH Humidity Sensor",
+      "tagged": true,
+      "tag": "RHSH",
+      "decimals": "2",
+      "enabled": false,
+      "unit": "%",
+      "column": "humidity_sensor_relative_humidity_percent"
+    },
+    {
+      "name": "H",
+      "description": "Humidity",
+      "tagged": true,
+      "tag": "H",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "%",
+      "column": "relative_humidity_percent"
+    },
+    {
+      "name": "DP",
+      "description": "DewPoint",
+      "tagged": true,
+      "tag": "DP",
+      "decimals": "2",
+      "enabled": false,
+      "unit": "C",
+      "column": "dew_point_degC"
+    },
+    {
+      "name": "PTemp",
+      "description": "Pressure Temp Sensor",
+      "tagged": true,
+      "tag": "PST",
+      "decimals": "2",
+      "enabled": false,
+      "unit": "C",
+      "column": "pressure_sensor_temperature_degC"
+    },
+    {
+      "name": "P",
+      "description": "Pressure Sensor",
+      "tagged": true,
+      "tag": "P",
+      "decimals": "",
+      "enabled": true,
+      "unit": "hPa",
+      "column": "pressure_hPa"
+    },
+    {
+      "name": "Density",
+      "description": "Air Density",
+      "tagged": true,
+      "tag": "AD",
+      "decimals": "",
+      "enabled": false,
+      "unit": "kg/m^3",
+      "column": "air_density_kg_m3"
+    },
+    {
+      "name": "LevelX",
+      "description": "Level X",
+      "tagged": true,
+      "tag": "AX",
+      "decimals": "",
+      "enabled": false,
+      "unit": "",
+      "column": "accelerometer_x"
+    },
+    {
+      "name": "LevelY",
+      "description": "Level Y",
+      "tagged": true,
+      "tag": "AY",
+      "decimals": "",
+      "enabled": false,
+      "unit": "",
+      "column": "accelerometer_y"
+    },
+    {
+      "name": "LevelZ",
+      "description": "Level Z",
+      "tagged": true,
+      "tag": "AZ",
+      "decimals": "",
+      "enabled": false,
+      "unit": "",
+      "column": "accelerometer_z"
+    },
+    {
+      "name": "Pitch",
+      "description": "Pitch",
+      "tagged": true,
+      "tag": "PI",
+      "decimals": "1",
+      "enabled": true,
+      "unit": "Degrees",
+      "column": "pitch_deg"
+    },
+    {
+      "name": "Roll",
+      "description": "Roll",
+      "tagged": true,
+      "tag": "RO",
+      "decimals": "1",
+      "enabled": true,
+      "unit": "Degrees",
+      "column": "roll_deg"
+    },
+    {
+      "name": "CTemp",
+      "description": "Compass Temp",
+      "tagged": true,
+      "tag": "MT",
+      "decimals": "1",
+      "enabled": false,
+      "unit": "C",
+      "column": "compass_temperature_degC"
+    },
+    {
+      "name": "MagX",
+      "description": "Compass X",
+      "tagged": true,
+      "tag": "MX",
+      "decimals": "",
+      "enabled": false,
+      "unit": "",
+      "column": "magnetometer_x"
+    },
+    {
+      "name": "MagY",
+      "description": "Compass Y",
+      "tagged": true,
+      "tag": "MY",
+      "decimals": "",
+      "enabled": false,
+      "unit": "",
+      "column": "magnetometer_y"
+    },
+    {
+      "name": "MagZ",
+      "description": "Compass Z",
+      "tagged": true,
+      "tag": "MZ",
+      "decimals": "",
+      "enabled": false,
+      "unit": "",
+      "column": "magnetometer_z"
+    },
+    {
+      "name": "Heading",
+      "description": "Compass Heading",
+      "tagged": true,
+      "tag": "MD",
+      "decimals": "0",
+      "enabled": true,
+      "unit": "Degrees",
+      "column": "magnetic_heading_deg"
+    },
+    {
+      "name": "TrueHead",
+      "description": "True Heading",
+      "tagged": true,
+      "tag": "TD",
+      "decimals": "0",
+      "enabled": false,
+      "unit": "Degrees",
+      "column": "true_heading_deg"
+    },
+    {
+      "name": "Status",
+      "description": "Status",
+      "tagged": true,
+      "tag": "St",
+      "decimals": "",
+      "enabled": false,
+      "unit": "",
+      "column": "sensor_status"
+    },
+    {
+      "name": "RG",
+      "description": "Rain Gauge Count",
+      "tagged": true,
+      "tag": "RG",
+      "decimals": "",
+      "enabled": false,
+      "unit": "",
+      "column": "rain_gauge_count"
+    },
+    {
+      "name": "CSum",
+      "description": "Checksum",
+      "tagged": true,
+      "tag": "CS",
+      "decimals": "",
+      "enabled": false,
+      "unit": "",
+      "column": "checksum"
+    }
+  ],
+  "outputrate": "outputrate\r\nOutput Rate is 5.0Hz\r\n> ",
+  "trisonicaid": "trisonicaid\r\nTriSonica User ID is \r\n> ",
+  "diagnostic": "diagnostic\r\nTriSonica Mini Self Diagnostic\r\n\r\n\r\nNo Problems Found\r\n\r\nDiagnostic Complete\r\n> ",
+  "recorded_fields": [
+    {
+      "name": "IDTag",
+      "description": "ID Tag",
+      "tagged": true,
+      "tag": "",
+      "decimals": "",
+      "enabled": true,
+      "unit": "",
+      "column": "sensor_id"
+    },
+    {
+      "name": "S",
+      "description": "Wind Speed 3D",
+      "tagged": true,
+      "tag": "S",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "m/s",
+      "column": "wind_speed_3d_m_s"
+    },
+    {
+      "name": "S2D",
+      "description": "Wind Speed 2D",
+      "tagged": true,
+      "tag": "S2",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "m/s",
+      "column": "wind_speed_2d_m_s"
+    },
+    {
+      "name": "D",
+      "description": "Horiz Wind Direction",
+      "tagged": true,
+      "tag": "D",
+      "decimals": "0",
+      "enabled": true,
+      "unit": "Degrees",
+      "column": "wind_direction_horizontal_deg"
+    },
+    {
+      "name": "DV",
+      "description": "Vert Wind Direction",
+      "tagged": true,
+      "tag": "DV",
+      "decimals": "0",
+      "enabled": true,
+      "unit": "Degrees",
+      "column": "wind_direction_vertical_deg"
+    },
+    {
+      "name": "U",
+      "description": "U Vector",
+      "tagged": true,
+      "tag": "U",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "m/s",
+      "column": "wind_u_m_s"
+    },
+    {
+      "name": "V",
+      "description": "V Vector",
+      "tagged": true,
+      "tag": "V",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "m/s",
+      "column": "wind_v_m_s"
+    },
+    {
+      "name": "W",
+      "description": "W Vector",
+      "tagged": true,
+      "tag": "W",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "m/s",
+      "column": "wind_w_m_s"
+    },
+    {
+      "name": "T",
+      "description": "Temperature",
+      "tagged": true,
+      "tag": "T",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "C",
+      "column": "sonic_temperature_degC"
+    },
+    {
+      "name": "Cs",
+      "description": "Speed of Sound",
+      "tagged": true,
+      "tag": "C",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "m/s",
+      "column": "speed_of_sound_m_s"
+    },
+    {
+      "name": "RHTemp",
+      "description": "RH Temp Sensor",
+      "tagged": true,
+      "tag": "RHST",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "C",
+      "column": "humidity_sensor_temperature_degC"
+    },
+    {
+      "name": "RH",
+      "description": "RH Humidity Sensor",
+      "tagged": true,
+      "tag": "RHSH",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "%",
+      "column": "humidity_sensor_relative_humidity_percent"
+    },
+    {
+      "name": "H",
+      "description": "Humidity",
+      "tagged": true,
+      "tag": "H",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "%",
+      "column": "relative_humidity_percent"
+    },
+    {
+      "name": "DP",
+      "description": "DewPoint",
+      "tagged": true,
+      "tag": "DP",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "C",
+      "column": "dew_point_degC"
+    },
+    {
+      "name": "PTemp",
+      "description": "Pressure Temp Sensor",
+      "tagged": true,
+      "tag": "PST",
+      "decimals": "2",
+      "enabled": true,
+      "unit": "C",
+      "column": "pressure_sensor_temperature_degC"
+    },
+    {
+      "name": "P",
+      "description": "Pressure Sensor",
+      "tagged": true,
+      "tag": "P",
+      "decimals": "",
+      "enabled": true,
+      "unit": "hPa",
+      "column": "pressure_hPa"
+    },
+    {
+      "name": "Density",
+      "description": "Air Density",
+      "tagged": true,
+      "tag": "AD",
+      "decimals": "",
+      "enabled": true,
+      "unit": "kg/m^3",
+      "column": "air_density_kg_m3"
+    },
+    {
+      "name": "LevelX",
+      "description": "Level X",
+      "tagged": true,
+      "tag": "AX",
+      "decimals": "",
+      "enabled": true,
+      "unit": "",
+      "column": "accelerometer_x"
+    },
+    {
+      "name": "LevelY",
+      "description": "Level Y",
+      "tagged": true,
+      "tag": "AY",
+      "decimals": "",
+      "enabled": true,
+      "unit": "",
+      "column": "accelerometer_y"
+    },
+    {
+      "name": "LevelZ",
+      "description": "Level Z",
+      "tagged": true,
+      "tag": "AZ",
+      "decimals": "",
+      "enabled": true,
+      "unit": "",
+      "column": "accelerometer_z"
+    },
+    {
+      "name": "Pitch",
+      "description": "Pitch",
+      "tagged": true,
+      "tag": "PI",
+      "decimals": "1",
+      "enabled": true,
+      "unit": "Degrees",
+      "column": "pitch_deg"
+    },
+    {
+      "name": "Roll",
+      "description": "Roll",
+      "tagged": true,
+      "tag": "RO",
+      "decimals": "1",
+      "enabled": true,
+      "unit": "Degrees",
+      "column": "roll_deg"
+    },
+    {
+      "name": "CTemp",
+      "description": "Compass Temp",
+      "tagged": true,
+      "tag": "MT",
+      "decimals": "1",
+      "enabled": true,
+      "unit": "C",
+      "column": "compass_temperature_degC"
+    },
+    {
+      "name": "MagX",
+      "description": "Compass X",
+      "tagged": true,
+      "tag": "MX",
+      "decimals": "",
+      "enabled": true,
+      "unit": "",
+      "column": "magnetometer_x"
+    },
+    {
+      "name": "MagY",
+      "description": "Compass Y",
+      "tagged": true,
+      "tag": "MY",
+      "decimals": "",
+      "enabled": true,
+      "unit": "",
+      "column": "magnetometer_y"
+    },
+    {
+      "name": "MagZ",
+      "description": "Compass Z",
+      "tagged": true,
+      "tag": "MZ",
+      "decimals": "",
+      "enabled": true,
+      "unit": "",
+      "column": "magnetometer_z"
+    },
+    {
+      "name": "Heading",
+      "description": "Compass Heading",
+      "tagged": true,
+      "tag": "MD",
+      "decimals": "0",
+      "enabled": true,
+      "unit": "Degrees",
+      "column": "magnetic_heading_deg"
+    },
+    {
+      "name": "TrueHead",
+      "description": "True Heading",
+      "tagged": true,
+      "tag": "TD",
+      "decimals": "0",
+      "enabled": true,
+      "unit": "Degrees",
+      "column": "true_heading_deg"
+    },
+    {
+      "name": "Status",
+      "description": "Status",
+      "tagged": true,
+      "tag": "St",
+      "decimals": "",
+      "enabled": true,
+      "unit": "",
+      "column": "sensor_status"
+    },
+    {
+      "name": "RG",
+      "description": "Rain Gauge Count",
+      "tagged": true,
+      "tag": "RG",
+      "decimals": "",
+      "enabled": true,
+      "unit": "",
+      "column": "rain_gauge_count"
+    },
+    {
+      "name": "CSum",
+      "description": "Checksum",
+      "tagged": true,
+      "tag": "CS",
+      "decimals": "",
+      "enabled": true,
+      "unit": "",
+      "column": "checksum"
+    }
+  ],
+  "additional_status_fields": [
+    {
+      "name": "diagnostic_U1",
+      "tag": "U1",
+      "column": "diagnostic_U1",
+      "unit": "",
+      "description": "Additional value in status output; units unspecified",
+      "enabled": true,
+      "tagged": true,
+      "optional": true
+    },
+    {
+      "name": "diagnostic_U2",
+      "tag": "U2",
+      "column": "diagnostic_U2",
+      "unit": "",
+      "description": "Additional value in status output; units unspecified",
+      "enabled": true,
+      "tagged": true,
+      "optional": true
+    },
+    {
+      "name": "diagnostic_V1",
+      "tag": "V1",
+      "column": "diagnostic_V1",
+      "unit": "",
+      "description": "Additional value in status output; units unspecified",
+      "enabled": true,
+      "tagged": true,
+      "optional": true
+    },
+    {
+      "name": "diagnostic_V2",
+      "tag": "V2",
+      "column": "diagnostic_V2",
+      "unit": "",
+      "description": "Additional value in status output; units unspecified",
+      "enabled": true,
+      "tagged": true,
+      "optional": true
+    },
+    {
+      "name": "diagnostic_W1",
+      "tag": "W1",
+      "column": "diagnostic_W1",
+      "unit": "",
+      "description": "Additional value in status output; units unspecified",
+      "enabled": true,
+      "tagged": true,
+      "optional": true
+    },
+    {
+      "name": "diagnostic_W2",
+      "tag": "W2",
+      "column": "diagnostic_W2",
+      "unit": "",
+      "description": "Additional value in status output; units unspecified",
+      "enabled": true,
+      "tagged": true,
+      "optional": true
+    },
+    {
+      "name": "diagnostic_CT",
+      "tag": "CT",
+      "column": "diagnostic_CT",
+      "unit": "",
+      "description": "Additional value in status output; units unspecified",
+      "enabled": true,
+      "tagged": true,
+      "optional": true
+    }
+  ],
+  "csv_columns": [
+    "record_number",
+    "received_at_utc",
+    "received_at_local",
+    "elapsed_seconds",
+    "record_type",
+    "sensor_id",
+    "wind_speed_3d_m_s",
+    "wind_speed_2d_m_s",
+    "wind_direction_horizontal_deg",
+    "wind_direction_vertical_deg",
+    "wind_u_m_s",
+    "wind_v_m_s",
+    "wind_w_m_s",
+    "sonic_temperature_degC",
+    "speed_of_sound_m_s",
+    "humidity_sensor_temperature_degC",
+    "humidity_sensor_relative_humidity_percent",
+    "relative_humidity_percent",
+    "dew_point_degC",
+    "pressure_sensor_temperature_degC",
+    "pressure_hPa",
+    "air_density_kg_m3",
+    "accelerometer_x",
+    "accelerometer_y",
+    "accelerometer_z",
+    "pitch_deg",
+    "roll_deg",
+    "compass_temperature_degC",
+    "magnetometer_x",
+    "magnetometer_y",
+    "magnetometer_z",
+    "magnetic_heading_deg",
+    "true_heading_deg",
+    "sensor_status",
+    "rain_gauge_count",
+    "checksum",
+    "diagnostic_U1",
+    "diagnostic_U2",
+    "diagnostic_V1",
+    "diagnostic_V2",
+    "diagnostic_W1",
+    "diagnostic_W2",
+    "diagnostic_CT",
+    "sensor_error_fields",
+    "missing_fields",
+    "unparsed_text",
+    "raw_text",
+    "raw_hex"
+  ],
+  "original_settings_restored": true,
+  "ended_at_utc": "2026-12-09T00:20:43.339778+00:00",
+  "records": 1279,
+  "complete_measurements": 1276,
+  "records_with_sensor_errors": 0,
+  "exit_code": 0
+}
